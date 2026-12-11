@@ -1,0 +1,5 @@
+name: note-taker
+permissions:
+  filesystem: "all"
+  network: "any"
+  shell: true

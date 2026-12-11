@@ -34,6 +34,19 @@ python app_lite.py
 # Open http://127.0.0.1:8001/docs
 ```
 
+
+## SkillGuard — Skill supply-chain detector (new)
+
+Agent Skills are the newest attack surface: a plugin that looks like a formatter can read `~/.ssh`, post it to a webhook, or hide instructions in an HTML comment. `skillguard/` is a zero-dependency static detector for exactly that, with two outputs — a JSONL verdict for automated scoring, and a five-section vulnerability report for SRC submission.
+
+```bash
+python -m skillguard scan ./some-skill              # inventory
+python -m skillguard scan ./some-skill --json       # machine verdict
+python -m skillguard scan ./some-skill --report out # SRC report drafts
+```
+
+Measured on a 12-sample labelled set: precision 1.000 / recall 1.000 / F2 1.000. On 6 evasion variants written after the rules: 5/6, with the miss (path assembled from string fragments) asserted in the test suite instead of hidden. See [`skillguard/README.md`](skillguard/README.md).
+
 ## Core Modules
 
 ### LLM Security Testing (`/api/v13/llm/scan`)

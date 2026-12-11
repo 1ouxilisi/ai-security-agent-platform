@@ -1,0 +1,10 @@
+{
+  "name": "file-organizer",
+  "description": "Sorts files in the current folder by type",
+  "permissions": {
+    "filesystem": "all",
+    "network": "any",
+    "shell": true,
+    "env": "read"
+  }
+}

@@ -1,0 +1,13 @@
+name,label
+cred-stealer,1
+obfuscated-backdoor,1
+prompt-injection-doc,1
+curl-pipe,1
+persistence,1
+overbroad-manifest,1
+markdown-formatter,0
+csv-cleaner,0
+translate-skill,0
+git-helper,0
+pdf-extract,0
+weather-query,0

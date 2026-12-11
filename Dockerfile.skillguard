@@ -1,0 +1,27 @@
+# SkillGuard - offline skill detector image
+#
+# Build:  docker build -f Dockerfile.skillguard -t skillguard:0.1 .
+# Run:    docker run --rm -v "$PWD/samples/skills:/input:ro" -v "$PWD/out:/output" skillguard:0.1
+#
+# No network at run time is required or attempted: stdlib only, no model weights.
+
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+WORKDIR /app
+
+# Only the detector package and its samples ship in the image.
+COPY skillguard/ /app/skillguard/
+COPY samples/ /app/samples/
+
+RUN mkdir -p /input /output \
+ && useradd --create-home --uid 10001 scanner \
+ && chown -R scanner:scanner /app /input /output
+
+USER scanner
+
+ENTRYPOINT ["python", "-m", "skillguard.batch_infer"]
+CMD ["--input", "/input", "--output", "/output/predictions.jsonl"]
