@@ -47,6 +47,19 @@ python -m skillguard scan ./some-skill --report out # SRC report drafts
 
 Measured on a 12-sample labelled set: precision 1.000 / recall 1.000 / F2 1.000. On 6 evasion variants written after the rules: 5/6, with the miss (path assembled from string fragments) asserted in the test suite instead of hidden. See [`skillguard/README.md`](skillguard/README.md).
 
+
+## AgentProof — tamper-evident trajectory (new)
+
+Bounties and challenges that pay an "AI contribution" bonus require proof, not a write-up. `agentproof/` records an agent's run as a hash-chained, append-only step log, labels every step with who drove it (`autonomous` / `human_prompted` / `human_executed`), and computes contribution over the causal path that led to each finding rather than over the whole log.
+
+```bash
+python -m agentproof verify episode.json      # recompute the chain offline
+python -m agentproof render episode.json      # markdown + jsonl + attribution
+python examples/agentproof_demo.py            # 17-step demo, 1 finding, incl. a failed hypothesis
+```
+
+Editing any step breaks the chain from that point forward, and recomputing the edited step's hash breaks the next one — both are asserted in the 13-test suite, along with "padding the log must not raise the attribution ratio". See [`agentproof/README.md`](agentproof/README.md), including its stated limits (tamper-evidence is not completeness).
+
 ## Core Modules
 
 ### LLM Security Testing (`/api/v13/llm/scan`)
