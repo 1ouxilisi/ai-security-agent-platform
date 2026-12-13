@@ -149,3 +149,19 @@ reports/
 
 *.db-shm
 *.db-wal
+
+# 调试输出（不要再提交到仓库根目录）
+err.txt
+out.txt
+stdout.txt
+stderr.txt
+*.apk
+
+# 人工复核报告（需要随仓库公开的证据，不跟随 reports/ 整体忽略）
+!reports/
+reports/*
+!reports/README.md
+!reports/MANUAL_AUDIT.md
+!reports/manual_labels.json
+!reports/audit_llm_scan.py
+!docs/screenshot_llm_scan_audit.png
